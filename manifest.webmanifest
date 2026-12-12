@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "AI Agent 100｜代理工作互動教學網站",
+  "short_name": "Agent 100",
+  "description": "100 個 AI Agent 代理工作實例與可複製的情境提示詞",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#fbf8ff",
+  "theme_color": "#6c4cff",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "案例庫", "short_name": "案例", "url": "./index.html#cases", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "提示詞技巧", "short_name": "技巧", "url": "./index.html#tips", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

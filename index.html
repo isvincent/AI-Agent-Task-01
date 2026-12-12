@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI Agent 100｜代理工作互動教學網站</title>
+  <meta name="description" content="100 個教師、行政、圖書館與日常生活的 AI Agent 代理工作實例，附情境範例提示詞，可搜尋、填空與一鍵複製。">
+  <meta name="theme-color" content="#6c4cff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1735" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="AI Agent 100｜代理工作互動教學網站">
+  <meta property="og:description" content="100 個 AI Agent 代理工作實例與可複製的情境提示詞">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="icons/icon-512.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Agent 100">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>
+    /* 盡早套用偏好設定，避免畫面閃爍或版面被撐寬 */
+    (function () {
+      var d = document.documentElement, p = {};
+      try { p = JSON.parse(localStorage.getItem("a100:prefs")) || {}; } catch (e) {}
+      var w = Math.min(window.innerWidth, screen.width || 9999), h = window.innerHeight;
+      var dev = p.device && p.device !== "auto" ? p.device : (w < 640 ? "phone" : w < 1024 ? "tablet" : "desktop");
+      var theme = p.theme === "dark" || p.theme === "light" ? p.theme : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      d.setAttribute("data-device", dev);
+      d.setAttribute("data-orient", p.layout && p.layout !== "auto" ? p.layout : (w >= h ? "landscape" : "portrait"));
+      d.setAttribute("data-theme", theme);
+      d.setAttribute("data-font", p.font || "normal");
+      if (p.lang === "en") d.lang = "en";
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#cases" data-i18n="skip">跳到案例庫</a>
+<div class="bg-blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div id="app" class="app">
+  <!-- ═══ 頂部導覽 ═══ -->
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="AI Agent 100">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6c4cff"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lg)"/><rect x="12" y="20" width="40" height="28" rx="12" fill="#fff"/><circle class="eye" cx="25" cy="34" r="4" fill="#6c4cff"/><circle class="eye" cx="39" cy="34" r="4" fill="#6c4cff"/><path d="M32 20v-8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="10" r="4" fill="#ffd23f"/></svg>
+      <span><b>Agent</b> Lab <em>100</em></span>
+    </a>
+    <nav class="topnav" aria-label="主要導覽">
+      <a href="#how" data-i18n="navHow">代理原理</a>
+      <a href="#cats" data-i18n="navCats">應用領域</a>
+      <a href="#cases" data-i18n="navCases">案例庫</a>
+      <a href="#tips" data-i18n="navTips">提示詞技巧</a>
+      <a href="#me" data-i18n="navMe">我的進度</a>
+    </nav>
+    <div class="top-tools">
+      <button class="icon-btn" id="btnSearch" aria-label="搜尋" data-i18n-aria="search"><span aria-hidden="true">🔍</span></button>
+      <button class="icon-btn" id="btnInstall" hidden aria-label="安裝 App" data-i18n-aria="install"><span aria-hidden="true">📲</span></button>
+      <button class="icon-btn gear" id="btnSettings" aria-label="顯示與操作設定" data-i18n-aria="settings"><span aria-hidden="true">⚙️</span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═══ 主視覺 ═══ -->
+    <section class="hero" id="top">
+      <div class="hero-text reveal">
+        <span class="eyebrow">✨ AI AGENT PLAYBOOK · 01 – 100</span>
+        <h1><span data-i18n="heroA">讓 AI 代理</span><br><span class="grad-text" id="typer">幫你備課</span><span class="caret" aria-hidden="true"></span></h1>
+        <p class="lead" data-i18n="heroLead">100 個教師與日常生活的 AI Agent 代理工作實例，每例都有真實情境與可填空、可一鍵複製的範例提示詞。</p>
+        <div class="hero-cta">
+          <a class="btn primary big" href="#cases" data-i18n="ctaStart">🚀 開始探索</a>
+          <button class="btn sun big" id="btnLucky" data-i18n="ctaLucky">🎲 抽一個案例</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong data-count="100">0</strong><small data-i18n="statCases">代理案例</small></div>
+          <div class="stat"><strong data-count="10">0</strong><small data-i18n="statCats">應用領域</small></div>
+          <div class="stat"><strong data-count="100">0</strong><small data-i18n="statPrompts">情境提示詞</small></div>
+          <div class="stat"><strong id="statDone">0</strong><small data-i18n="statDone">我已探索</small></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit o1"><span>📚</span><span>🏫</span><span>🎯</span></div>
+        <div class="orbit o2"><span>🧳</span><span>🌿</span><span>💡</span><span>🚀</span></div>
+        <svg class="robot" viewBox="0 0 240 260">
+          <defs>
+            <linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8f7bff"/><stop offset="1" stop-color="#4fd8ff"/></linearGradient>
+            <linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#eef0ff"/></linearGradient>
+          </defs>
+          <ellipse cx="120" cy="246" rx="64" ry="9" fill="#000" opacity=".12" class="shadow"/>
+          <g class="bob">
+            <line x1="120" y1="40" x2="120" y2="16" stroke="#6c4cff" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="120" cy="13" r="10" fill="#ffd23f" class="antenna"/>
+            <rect x="40" y="38" width="160" height="124" rx="46" fill="url(#rb)"/>
+            <rect x="60" y="62" width="120" height="74" rx="30" fill="url(#rf)"/>
+            <g class="eyes"><ellipse cx="96" cy="98" rx="11" ry="13" fill="#2b2470"/><ellipse cx="144" cy="98" rx="11" ry="13" fill="#2b2470"/><circle cx="100" cy="93" r="4" fill="#fff"/><circle cx="148" cy="93" r="4" fill="#fff"/></g>
+            <path d="M106 118q14 12 28 0" stroke="#2b2470" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <circle cx="74" cy="118" r="7" fill="#ff8fb8" opacity=".7"/><circle cx="166" cy="118" r="7" fill="#ff8fb8" opacity=".7"/>
+            <rect x="70" y="166" width="100" height="62" rx="24" fill="url(#rb)"/>
+            <rect x="96" y="180" width="48" height="32" rx="10" fill="#fff" opacity=".9"/>
+            <path d="M108 196h24M120 186v20" stroke="#ff4f9a" stroke-width="5" stroke-linecap="round" class="heart"/>
+            <g class="arm-l"><rect x="36" y="172" width="30" height="16" rx="8" fill="#8f7bff"/></g>
+            <g class="arm-r"><rect x="174" y="150" width="16" height="40" rx="8" fill="#4fd8ff"/><circle cx="182" cy="146" r="11" fill="#ffd23f"/></g>
+          </g>
+        </svg>
+        <div class="bubble b1">📋 <span data-i18n="bub1">提示詞已複製！</span></div>
+        <div class="bubble b2">⏰ <span data-i18n="bub2">每天 7:00 執行</span></div>
+      </div>
+    </section>
+
+    <!-- ═══ 代理原理 ═══ -->
+    <section class="section" id="how">
+      <div class="sec-head reveal">
+        <span class="sec-ic">🤖</span>
+        <div><h2 data-i18n="howTitle">AI Agent 是怎麼工作的？</h2>
+        <p data-i18n="howSub">點選圓環上的步驟，看看代理如何自己完成一件任務。</p></div>
+      </div>
+      <div class="how-grid">
+        <div class="loop reveal" id="loop">
+          <svg viewBox="0 0 320 320" class="loop-ring" aria-hidden="true">
+            <circle cx="160" cy="160" r="118" fill="none" stroke="var(--line)" stroke-width="14"/>
+            <circle cx="160" cy="160" r="118" fill="none" stroke="url(#lgring)" stroke-width="14" stroke-linecap="round" stroke-dasharray="120 622" class="ring-dash"/>
+            <defs><linearGradient id="lgring"><stop stop-color="#6c4cff"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient></defs>
+          </svg>
+          <div class="loop-center"><span>🤖</span><b>AI Agent</b></div>
+          <button class="node n0" data-step="0"><span>🎯</span><b data-i18n="st0">目標</b></button>
+          <button class="node n1" data-step="1"><span>🧠</span><b data-i18n="st1">規劃</b></button>
+          <button class="node n2" data-step="2"><span>🛠️</span><b data-i18n="st2">行動</b></button>
+          <button class="node n3" data-step="3"><span>🔁</span><b data-i18n="st3">檢查</b></button>
+        </div>
+        <div class="how-panel reveal">
+          <div class="how-card" id="howCard" aria-live="polite"></div>
+          <div class="vs">
+            <div class="vs-card chat"><h3>💬 <span data-i18n="vsChat">一般聊天</span></h3><p data-i18n="vsChatT">你問一句、它答一句；每一步都要你親自下指令。</p></div>
+            <div class="vs-arrow" aria-hidden="true">➜</div>
+            <div class="vs-card agent"><h3>🤖 <span data-i18n="vsAgent">AI 代理</span></h3><p data-i18n="vsAgentT">給它目標與權限，它會自行規劃、使用工具、定時執行並回報成果。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 應用領域 ═══ -->
+    <section class="section" id="cats">
+      <div class="sec-head reveal">
+        <span class="sec-ic">🧭</span>
+        <div><h2 data-i18n="catsTitle">十大應用領域</h2>
+        <p data-i18n="catsSub">點選領域卡片，直接篩選該領域的 10 個案例。</p></div>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </section>
+
+    <!-- ═══ 案例庫 ═══ -->
+    <section class="section" id="cases">
+      <div class="sec-head reveal">
+        <span class="sec-ic">🗃️</span>
+        <div><h2 data-i18n="casesTitle">100 個代理工作案例</h2>
+        <p data-i18n="casesSub">搜尋關鍵字、篩選條件，打開案例即可填空並複製提示詞。</p></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="searchbox">
+          <span aria-hidden="true">🔍</span>
+          <input id="q" type="search" autocomplete="off" placeholder="搜尋案例、情境或提示詞…（按 / 快速搜尋）" data-i18n-ph="searchPh" aria-label="搜尋案例">
+          <button class="clear-q" id="clearQ" aria-label="清除搜尋" hidden>✕</button>
+        </div>
+        <div class="hot" id="hot"></div>
+        <div class="chips" id="catChips" role="toolbar" aria-label="領域篩選"></div>
+        <div class="filters">
+          <label><span data-i18n="fStatus">狀態</span>
+            <select id="fStatus">
+              <option value="all" data-i18n="optAll">全部</option>
+              <option value="fav" data-i18n="optFav">⭐ 我的收藏</option>
+              <option value="done" data-i18n="optDone">✅ 已探索</option>
+              <option value="new" data-i18n="optNew">🆕 尚未探索</option>
+            </select></label>
+          <label><span data-i18n="fLevel">難度</span>
+            <select id="fLevel">
+              <option value="0" data-i18n="optAll">全部</option>
+              <option value="1" data-i18n="lv1">🌱 入門</option>
+              <option value="2" data-i18n="lv2">🌿 進階</option>
+              <option value="3" data-i18n="lv3">🌳 挑戰</option>
+            </select></label>
+          <label><span data-i18n="fCap">能力</span>
+            <select id="fCap"></select></label>
+          <label><span data-i18n="fSort">排序</span>
+            <select id="fSort">
+              <option value="id" data-i18n="sortId">編號</option>
+              <option value="lv" data-i18n="sortLv">難度</option>
+              <option value="name" data-i18n="sortName">名稱</option>
+            </select></label>
+          <div class="view-toggle" role="group" aria-label="版面">
+            <button id="vGrid" aria-pressed="true" title="卡片">▦</button>
+            <button id="vList" aria-pressed="false" title="清單">☰</button>
+          </div>
+          <button class="btn ghost" id="btnReset" data-i18n="reset">↺ 清除篩選</button>
+        </div>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="cards" id="cards"></div>
+      <div class="empty" id="empty" hidden>
+        <div class="empty-art">🔭</div>
+        <p data-i18n="empty">找不到符合的案例，換個關鍵字試試看！</p>
+        <button class="btn primary" id="btnEmptyReset" data-i18n="reset">↺ 清除篩選</button>
+      </div>
+    </section>
+
+    <!-- ═══ 提示詞技巧 ═══ -->
+    <section class="section" id="tips">
+      <div class="sec-head reveal">
+        <span class="sec-ic">🧪</span>
+        <div><h2 data-i18n="tipsTitle">好提示詞的五大要素</h2>
+        <p data-i18n="tipsSub">翻開卡片認識每個要素，再挑戰下方的小測驗！</p></div>
+      </div>
+      <div class="flip-grid" id="flipGrid"></div>
+
+      <div class="quiz reveal" id="quiz">
+        <div class="quiz-head"><h3>🎮 <span data-i18n="quizTitle">提示詞要素小測驗</span></h3><span class="quiz-score" id="quizScore">0 / 0</span></div>
+        <p class="quiz-q" data-i18n="quizQ">下面這段文字，屬於提示詞的哪一個要素？</p>
+        <blockquote class="quiz-snippet" id="quizSnippet"></blockquote>
+        <div class="quiz-opts" id="quizOpts"></div>
+        <p class="quiz-fb" id="quizFb" aria-live="polite"></p>
+        <button class="btn primary" id="quizNext" data-i18n="quizNext">下一題 ➜</button>
+      </div>
+    </section>
+
+    <!-- ═══ 我的進度 ═══ -->
+    <section class="section" id="me">
+      <div class="sec-head reveal">
+        <span class="sec-ic">🏆</span>
+        <div><h2 data-i18n="meTitle">我的學習進度</h2>
+        <p data-i18n="meSub">開啟案例即自動記錄；進度只儲存在這台裝置的瀏覽器中。</p></div>
+      </div>
+      <div class="me-grid">
+        <div class="ring-card reveal">
+          <svg viewBox="0 0 160 160" class="pring">
+            <circle cx="80" cy="80" r="66" class="pr-bg"/>
+            <circle cx="80" cy="80" r="66" class="pr-fg" id="prFg"/>
+          </svg>
+          <div class="pr-text"><strong id="prNum">0</strong><small>/ 100</small></div>
+          <p class="pr-label" id="prLabel"></p>
+        </div>
+        <div class="bars reveal" id="catBars"></div>
+      </div>
+      <h3 class="badge-title" data-i18n="badges">🎖️ 成就徽章</h3>
+      <div class="badges" id="badges"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footer">AI Agent 100 · 代理工作互動教學網站｜本站提供教學範例，不會直接執行代理任務；實際功能與排程依各 AI 平台授權而定，學生資料請先去識別化。</p>
+    <p class="foot-links"><a href="#top" data-i18n="toTop">⬆ 回到頂端</a> · <a href="#" id="footSettings" data-i18n="settingsShort">⚙️ 設定</a></p>
+  </footer>
+
+  <!-- 手機底部導覽 -->
+  <nav class="bottomnav" aria-label="快速導覽">
+    <a href="#top"><span>🏠</span><b data-i18n="bnHome">首頁</b></a>
+    <a href="#cases"><span>🗃️</span><b data-i18n="bnCases">案例</b></a>
+    <button id="bnLucky"><span>🎲</span><b data-i18n="bnLucky">抽卡</b></button>
+    <a href="#tips"><span>🧪</span><b data-i18n="bnTips">技巧</b></a>
+    <a href="#me"><span>🏆</span><b data-i18n="bnMe">進度</b></a>
+  </nav>
+</div>
+
+<button class="totop" id="toTop" aria-label="回到頂端">⬆</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ═══ 案例詳細 ═══ -->
+<dialog id="detail" class="sheet" aria-labelledby="dTitle">
+  <div class="d-hero" id="dHero">
+    <div class="d-top">
+      <span class="d-cat" id="dCat"></span>
+      <div class="d-top-btns">
+        <button class="icon-btn light" id="dFav" aria-label="收藏">☆</button>
+        <button class="icon-btn light" id="dShare" aria-label="分享">🔗</button>
+        <button class="icon-btn light" data-close aria-label="關閉">✕</button>
+      </div>
+    </div>
+    <div class="d-head">
+      <div class="d-emoji" id="dEmoji"></div>
+      <div>
+        <span class="d-no" id="dNo"></span>
+        <h2 id="dTitle"></h2>
+        <p class="d-en" id="dEn"></p>
+      </div>
+    </div>
+    <div class="d-tags" id="dTags"></div>
+  </div>
+  <div class="d-body">
+    <div class="d-info">
+      <div class="scene"><b>💬 <span data-i18n="scene">使用情境</span></b><p id="dScene"></p></div>
+      <div class="d-two">
+        <div class="d-box"><b>🎯 <span data-i18n="task">代理任務</span></b><p id="dDesc"></p></div>
+        <div class="d-box"><b>📦 <span data-i18n="output">交付成果</span></b><p id="dOut"></p></div>
+      </div>
+      <div class="flow" id="dFlow"></div>
+      <div class="caps" id="dCaps"></div>
+      <div class="vars-wrap">
+        <h3>🧩 <span data-i18n="vars">填入你的情境</span> <small data-i18n="varsHint">（修改後提示詞即時更新）</small></h3>
+        <div class="vars" id="dVars"></div>
+      </div>
+    </div>
+    <div class="d-prompt">
+      <div class="p-head">
+        <h3>📝 <span data-i18n="prompt">範例提示詞</span></h3>
+        <div class="seg small" role="group">
+          <button id="pView" aria-pressed="true" data-i18n="pView">預覽</button>
+          <button id="pEdit" aria-pressed="false" data-i18n="pEdit">✏️ 編輯</button>
+        </div>
+      </div>
+      <p class="en-note" data-i18n="enNote" hidden>Prompts are written in Traditional Chinese for Taiwanese classrooms.</p>
+      <pre class="prompt-view" id="pOut" tabindex="0"></pre>
+      <textarea class="prompt-edit" id="pText" hidden aria-label="編輯提示詞"></textarea>
+      <div class="p-actions">
+        <button class="btn primary big copy-btn" id="dCopy"><span data-i18n="copy">📋 複製提示詞</span></button>
+        <button class="btn ghost" id="dDownload" data-i18n="download">⬇ 下載 .txt</button>
+        <button class="btn ghost" id="dRestore" data-i18n="restore">↺ 還原</button>
+        <button class="btn ghost" id="dDone"></button>
+      </div>
+      <p class="hint" data-i18n="hint">💡 貼到支援代理任務的 AI 平台（如具排程、搜尋或連接器功能者）。寄信、發布、付款等動作請保留人工確認。</p>
+    </div>
+  </div>
+  <div class="d-nav">
+    <button class="btn ghost" id="dPrev" data-i18n="prev">← 上一例</button>
+    <span class="d-pos" id="dPos"></span>
+    <button class="btn ghost" id="dNext" data-i18n="next">下一例 →</button>
+  </div>
+</dialog>
+
+<!-- ═══ 顯示與操作設定 ═══ -->
+<dialog id="prefs" class="sheet prefs" aria-labelledby="prefsTitle">
+  <div class="prefs-head">
+    <h2 id="prefsTitle" data-i18n="prefsTitle">⚙️ 顯示與操作設定</h2>
+    <button class="icon-btn" data-close aria-label="關閉">✕</button>
+  </div>
+  <div class="prefs-body" id="prefRows"></div>
+  <div class="prefs-foot">
+    <button class="btn ghost" id="btnDefaults" data-i18n="defaults">↺ 恢復預設值</button>
+    <button class="btn danger" id="btnClearProgress" data-i18n="clearProgress">🗑️ 清除學習紀錄</button>
+    <button class="btn primary" data-close data-i18n="done">完成</button>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
